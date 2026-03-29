@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Comment Filter</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🛡️ AI Comment Filter</h1>
+                <p class="subtitle">Real-Time Toxic Comment Detection</p>
+            </div>
+            <nav class="nav">
+                <a href="/" class="nav-link active">Filter</a>
+                <a href="/admin" class="nav-link">Admin Panel</a>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Filter Section -->
+            <section class="filter-section">
+                <div class="card">
+                    <h2>Check Comment</h2>
+                    <div class="form-group">
+                        <label for="commentInput">Enter Comment:</label>
+                        <textarea id="commentInput" rows="4" placeholder="Type a comment to analyze..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="userId">User ID (Optional):</label>
+                        <input type="text" id="userId" placeholder="user123">
+                    </div>
+                    <button onclick="filterComment()" class="btn btn-primary">Analyze Comment</button>
+                </div>
+
+                <!-- Result Display -->
+                <div id="resultContainer" class="result-container hidden">
+                    <div class="card result-card">
+                        <h3>Analysis Result</h3>
+                        <div class="result-content">
+                            <div class="result-item">
+                                <span class="label">Status:</span>
+                                <span id="resultStatus" class="status-badge"></span>
+                            </div>
+                            <div class="result-item">
+                                <span class="label">Toxicity Level:</span>
+                                <span id="resultToxicity" class="level-badge"></span>
+                            </div>
+                            <div class="result-item">
+                                <span class="label">Confidence Score:</span>
+                                <div class="confidence-bar">
+                                    <div id="confidenceBar" class="confidence-fill"></div>
+                                    <span id="confidenceText" class="confidence-text">0%</span>
+                                </div>
+                            </div>
+                            <div class="result-item">
+                                <span class="label">Message:</span>
+                                <p id="resultMessage" class="message"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Batch Filter Section -->
+            <section class="batch-section">
+                <div class="card">
+                    <h2>Batch Filter</h2>
+                    <div class="form-group">
+                        <label for="batchInput">Enter Multiple Comments (one per line):</label>
+                        <textarea id="batchInput" rows="5" placeholder="Comment 1&#10;Comment 2&#10;Comment 3..."></textarea>
+                    </div>
+                    <button onclick="filterBatch()" class="btn btn-secondary">Filter All</button>
+                </div>
+
+                <!-- Batch Results -->
+                <div id="batchResultContainer" class="batch-result-container hidden">
+                    <div class="card">
+                        <h3>Batch Analysis Results</h3>
+                        <div class="batch-stats">
+                            <div class="stat">
+                                <span class="stat-label">Total:</span>
+                                <span id="statTotal" class="stat-value">0</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Safe:</span>
+                                <span id="statSafe" class="stat-value safe">0</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Toxic:</span>
+                                <span id="statToxic" class="stat-value toxic">0</span>
+                            </div>
+                        </div>
+                        <div id="batchResultsList" class="batch-results-list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Statistics Section -->
+            <section class="stats-section">
+                <div class="card">
+                    <h2>Statistics</h2>
+                    <button onclick="loadStats()" class="btn btn-small">Refresh Stats</button>
+                    <div id="statsContainer" class="stats-grid">
+                        <div class="stat-card">
+                            <h4>Total Comments</h4>
+                            <p id="totalComments" class="stat-number">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Toxic Found</h4>
+                            <p id="toxicComments" class="stat-number toxic">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Safe Comments</h4>
+                            <p id="safeComments" class="stat-number safe">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Toxic %</h4>
+                            <p id="toxicPercentage" class="stat-number">0%</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2024 AI-Powered Comment Filter | Real-Time Detection System</p>
+        </footer>
+    </div>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

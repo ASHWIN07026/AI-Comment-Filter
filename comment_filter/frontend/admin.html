@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Comment Filter</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>⚙️ Admin Moderation Panel</h1>
+                <p class="subtitle">Manage & Review Comments</p>
+            </div>
+            <nav class="nav">
+                <a href="/" class="nav-link">Filter</a>
+                <a href="/admin" class="nav-link active">Admin Panel</a>
+                <button onclick="adminLogout()" class="btn btn-small btn-logout">Logout</button>
+            </nav>
+        </header>
+
+        <!-- Login Section -->
+        <div id="loginSection" class="login-section">
+            <div class="card login-card">
+                <h2>Admin Login</h2>
+                <div class="form-group">
+                    <label for="adminUsername">Username:</label>
+                    <input type="text" id="adminUsername" placeholder="admin">
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">Password:</label>
+                    <input type="password" id="adminPassword" placeholder="••••••••">
+                </div>
+                <button onclick="adminLogin()" class="btn btn-primary btn-full">Login</button>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="adminDashboard" class="admin-dashboard hidden">
+            <main class="main">
+                <!-- Analytics Section -->
+                <section class="analytics-section">
+                    <div class="card">
+                        <h2>Dashboard Analytics</h2>
+                        <div class="analytics-grid">
+                            <div class="analytics-card">
+                                <h4>Total Comments</h4>
+                                <p id="adminTotalComments" class="analytics-number">0</p>
+                            </div>
+                            <div class="analytics-card">
+                                <h4>Pending Review</h4>
+                                <p id="adminPendingReview" class="analytics-number alert">0</p>
+                            </div>
+                            <div class="analytics-card">
+                                <h4>Approved</h4>
+                                <p id="adminApproved" class="analytics-number safe">0</p>
+                            </div>
+                            <div class="analytics-card">
+                                <h4>Rejected</h4>
+                                <p id="adminRejected" class="analytics-number toxic">0</p>
+                            </div>
+                            <div class="analytics-card">
+                                <h4>Avg Confidence</h4>
+                                <p id="adminAvgConfidence" class="analytics-number">0%</p>
+                            </div>
+                            <div class="analytics-card">
+                                <h4>Moderation Actions</h4>
+                                <p id="adminModerationCount" class="analytics-number">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Pending Review Section -->
+                <section class="pending-section">
+                    <div class="card">
+                        <h2>Comments Pending Review</h2>
+                        <button onclick="loadPendingComments()" class="btn btn-small">Refresh</button>
+                        <div id="pendingCommentsContainer" class="comments-container"></div>
+                    </div>
+                </section>
+
+                <!-- Model Training Section -->
+                <section class="training-section">
+                    <div class="card">
+                        <h2>Model Training</h2>
+                        <p class="info-text">Improve model accuracy by providing training data</p>
+                        <div class="form-group">
+                            <label for="trainingDataInput">Training Data (JSON):</label>
+                            <textarea id="trainingDataInput" rows="6" placeholder='[{"text": "comment here", "label": 1}]'></textarea>
+                        </div>
+                        <button onclick="trainModel()" class="btn btn-secondary">Train Model</button>
+                        <div id="trainingStatus" class="hidden"></div>
+                    </div>
+                </section>
+
+                <!-- Comment History -->
+                <section class="history-section">
+                    <div class="card">
+                        <h2>Comment History</h2>
+                        <div class="filter-controls">
+                            <select id="statusFilter" onchange="loadCommentHistory()">
+                                <option value="">All Statuses</option>
+                                <option value="approved">Approved</option>
+                                <option value="pending_review">Pending Review</option>
+                                <option value="rejected">Rejected</option>
+                            </select>
+                            <button onclick="loadCommentHistory()" class="btn btn-small">Refresh</button>
+                        </div>
+                        <div id="historyContainer" class="comments-container"></div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2024 Admin Moderation Panel | Secure Access Only</p>
+        </footer>
+    </div>
+
+    <script src="/js/admin.js"></script>
+</body>
+</html>
